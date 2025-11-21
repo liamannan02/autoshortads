@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AutoShortAds – Create Short-Form Ads Automatically in Seconds</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-dark: #111111;
+      --text-main: #111111;
+      --text-muted: #666666;
+      --accent-primary: #7a33ff;  /* electric purple */
+      --accent-secondary: #00a8ff; /* cyber blue */
+      --accent-pink: #ff3ab0;
+      --card-bg: #ffffff;
+      --border-soft: #e1e1e6;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #fdfbff, #f5f5f7);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border-color: var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      background: white;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: white;
+      border: none;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      margin-top: 8px;
+      margin-bottom: 48px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(122, 51, 255, 0.08);
+      color: var(--accent-primary);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.3vw, 42px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span.gradient {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-pink));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-note span {
+      font-weight: 500;
+    }
+
+    .hero-tags {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-tag-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.9);
+    }
+
+    /* MOCKUP CARD */
+    .hero-mockup {
+      background: radial-gradient(circle at top left, #1a1b26, #050508);
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow-soft);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mockup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    .mockup-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+    }
+
+    .mockup-video {
+      background: radial-gradient(circle at top, #312e81, #020617);
+      border-radius: 18px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+    }
+
+    .mockup-video-inner {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      height: 100%;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .mockup-video-topline {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .mockup-caption-badge {
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      align-self: flex-start;
+      margin-top: 6px;
+    }
+
+    .mockup-caption-lines {
+      margin-top: 8px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .caption-line {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      opacity: 0.9;
+    }
+
+    .caption-line.short {
+      width: 60%;
+    }
+
+    .caption-line.long {
+      width: 90%;
+    }
+
+    .mockup-timeline {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      margin-top: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mockup-timeline-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-pink));
+    }
+
+    .mockup-sidebar {
+      display: grid;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .sidebar-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .sidebar-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.85);
+      font-size: 10px;
+    }
+
+    .script-line {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.6);
+    }
+
+    .script-line.w1 { width: 100%; }
+    .script-line.w2 { width: 85%; }
+    .script-line.w3 { width: 65%; }
+
+    .voice-tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .voice-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 10px;
+    }
+
+    .voice-pill.active {
+      border-color: var(--accent-secondary);
+      background: rgba(8, 47, 73, 0.9);
+    }
+
+    .mockup-generate-btn {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mockup-float-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spark {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-pink);
+    }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .logos-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    .logos-row span.label {
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .logos-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-soft);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(148, 163, 184, 0.16);
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(122, 51, 255, 0.08);
+      color: var(--accent-primary);
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(122, 51, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pricing-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      border: 1px solid var(--border-soft);
+      display: grid;
+      gap: 10px;
+    }
+
+    .pricing-card.popular {
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(122, 51, 255, 0.12);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .pricing-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pricing-price {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .pricing-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pricing-features {
+      font-size: 13px;
+      color: var(--text-muted);
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+
+    .pricing-features li::before {
+      content: "• ";
+      color: var(--accent-primary);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .faq-q {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .faq-a {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-mockup {
+        order: -1;
+      }
+      .steps-grid,
+      .features-grid,
+      .pricing-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAV -->
+    <header class="nav">
+      <div class="nav-left">
+        <div class="logo-badge">A</div>
+        <div class="brand-name">AutoShortAds</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline">Log in</button>
+        <button class="btn btn-primary">Get started</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">AI-powered short-form ad generator</div>
+        <h1 class="hero-title">
+          Create <span class="gradient">short-form ads</span> automatically — in seconds.
+        </h1>
+        <p class="hero-subtitle">
+          Upload your product or paste a link. AutoShortAds writes the script, generates a UGC-style voiceover, and builds ready-to-post vertical videos for short-form platforms.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary">Start free 7-day trial</button>
+          <button class="btn btn-outline">Watch a sample ad</button>
+        </div>
+        <p class="hero-note">
+          <span>No editing skills needed.</span> Export MP4s ready for TikTok, Reels & Shorts.
+        </p>
+        <div class="hero-tags">
+          <span>Built for:</span>
+          <span class="hero-tag-pill">Creators</span>
+          <span class="hero-tag-pill">Brands</span>
+          <span class="hero-tag-pill">Agencies</span>
+          <span class="hero-tag-pill">E-commerce stores</span>
+        </div>
+      </div>
+
+      <!-- Dark mockup -->
+      <div class="hero-mockup">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div class="mockup-pill">Short-Form Ad Builder</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-video">
+            <div class="mockup-video-inner">
+              <div>
+                <div class="mockup-video-topline">Preview • 15s UGC-style ad</div>
+                <div class="mockup-caption-badge">“I didn’t expect this to work…”</div>
+                <div class="mockup-caption-lines">
+                  <div class="caption-line long"></div>
+                  <div class="caption-line long"></div>
+                  <div class="caption-line short"></div>
+                </div>
+              </div>
+              <div>
+                <div class="mockup-timeline">
+                  <div class="mockup-timeline-bar"></div>
+                </div>
+                <div style="margin-top:6px;font-size:10px;opacity:0.75;">Auto captions • Vertical short-form safe</div>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-sidebar">
+            <div class="sidebar-card">
+              <div class="sidebar-title-row">
+                <span>Script</span>
+                <span class="chip">UGC hook</span>
+              </div>
+              <div class="script-line w1"></div>
+              <div class="script-line w2"></div>
+              <div class="script-line w3"></div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-title-row">
+                <span>Voice & style</span>
+                <span style="opacity:0.8;">00:15</span>
+              </div>
+              <div class="voice-tag-row">
+                <span class="voice-pill active">Female • Energetic</span>
+                <span class="voice-pill">Male • Neutral</span>
+                <span class="voice-pill">Soft aesthetic</span>
+              </div>
+              <button class="mockup-generate-btn">
+                Generate ad
+                <span>⚡</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-float-badge">
+          <div class="spark"></div>
+          MP4 ready in 12 seconds
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGO / SOCIAL PROOF -->
+    <section>
+      <div class="logos-row">
+        <span class="label">Perfect for</span>
+        <span class="logos-pill">Short-form UGC brands</span>
+        <span class="logos-pill">Shopify & DTC stores</span>
+        <span class="logos-pill">Creators & influencers</span>
+        <span class="logos-pill">Media buyers & agencies</span>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <h2 class="section-title">How AutoShortAds works</h2>
+      <p class="section-subtitle">
+        Go from product link to ready-to-post vertical ad in three simple steps. No video editing. No script writing. No guessing.
+      </p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-title">Add your product</div>
+          <p class="step-text">
+            Upload product photos or paste your store URL. AutoShortAds pulls the title, benefits and key selling points automatically.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-title">AI creates UGC script & voice</div>
+          <p class="step-text">
+            Our AI writes a short-form, UGC-style script with a strong hook, social-proof angle and CTA, then records a natural-sounding voiceover.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-title">Export a ready-to-post MP4</div>
+          <p class="step-text">
+            AutoShortAds combines your product shots, voiceover, captions and timings into a vertical ad – ready for TikTok, Reels or Shorts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2 class="section-title">Designed for real short-form ad workflows</h2>
+      <p class="section-subtitle">
+        Everything inside AutoShortAds is built around how creators, brands and agencies actually test and scale short-form creatives.
+      </p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎥</div>
+          <div class="feature-title">UGC-style scripts</div>
+          <p class="feature-text">
+            Hooks, pattern interrupts and “talking to camera” angles based on your product, niche and audience.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗣</div>
+          <div class="feature-title">Multiple AI voices</div>
+          <p class="feature-text">
+            Choose from different tones and genders, with pacing tuned for short-form content.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <div class="feature-title">Auto captions & post text</div>
+          <p class="feature-text">
+            Burnt-in captions plus copy-paste-ready post text and suggested tags for your niche.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-title">Vertical 9:16 export</div>
+          <p class="feature-text">
+            All ads are exported in vertical format with safe margins for UI overlays and buttons.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📂</div>
+          <div class="feature-title">Ad library & history</div>
+          <p class="feature-text">
+            Keep track of every concept you generate, download again anytime, and duplicate winning ads.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Fast enough to iterate</div>
+          <p class="feature-text">
+            Generate multiple variations of a concept in seconds so you can test hooks, angles and CTAs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <h2 class="section-title">Simple pricing for creators, brands & agencies</h2>
+      <p class="section-subtitle">
+        Start with a free trial. Upgrade only when AutoShortAds becomes part of your daily workflow.
+      </p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-name">Starter</div>
+          <div class="pricing-price">£19<span style="font-size:13px;font-weight:500;">/month</span></div>
+          <div class="pricing-caption">For solo creators and small tests.</div>
+          <ul class="pricing-features">
+            <li>Up to 20 ads per month</li>
+            <li>UGC script + voiceover</li>
+            <li>MP4 export in 9:16</li>
+            <li>Basic captions & post text</li>
+          </ul>
+          <button class="btn btn-outline" style="margin-top:10px;width:100%;">Get started</button>
+        </div>
+        <div class="pricing-card popular">
+          <div class="popular-badge">Most popular</div>
+          <div class="pricing-name">Growth</div>
+          <div class="pricing-price">£39<span style="font-size:13px;font-weight:500;">/month</span></div>
+          <div class="pricing-caption">For brands and serious creators.</div>
+          <ul class="pricing-features">
+            <li>Unlimited ad generations</li>
+            <li>All voice styles unlocked</li>
+            <li>Advanced caption suggestions</li>
+            <li>Priority rendering queue</li>
+          </ul>
+          <button class="btn btn-primary" style="margin-top:10px;width:100%;">Start free 7-day trial</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-name">Agency</div>
+          <div class="pricing-price">£99<span style="font-size:13px;font-weight:500;">/month</span></div>
+          <div class="pricing-caption">For agencies and media buyers.</div>
+          <ul class="pricing-features">
+            <li>Multiple workspaces & clients</li>
+            <li>Team seats</li>
+            <li>Shared ad library</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-outline" style="margin-top:10px;width:100%;">Talk to us</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-q">Do you guarantee that my ads will go viral?</div>
+          <div class="faq-a">
+            No. AutoShortAds helps you create short-form ads faster by automating scripts, voiceovers and editing. Performance depends on your product, offer, targeting and budget.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I use the videos on multiple platforms?</div>
+          <div class="faq-a">
+            Yes. All exports are vertical MP4 files, so they work on TikTok, Instagram Reels, YouTube Shorts and other short-form placements.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do I need editing experience?</div>
+          <div class="faq-a">
+            No. The whole point of AutoShortAds is to remove timelines, keyframes and complex software. You just review and download.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I cancel anytime?</div>
+          <div class="faq-a">
+            Yes. You can cancel in one click from your billing settings. You’ll keep access until the end of your billing period.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>© <span id="year"></span> AutoShortAds. All rights reserved.</div>
+      <div class="footer-links">
+        <span>Not affiliated with any social media platform.</span>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
